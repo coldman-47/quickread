@@ -1,0 +1,23 @@
+<p-carousel
+  [showIndicators]="false"
+  [value]="[1, 2, 3, 4, 5, 6]"
+  [circular]="true"
+  [numVisible]="4"
+  [numScroll]="1"
+  [circular]="false"
+>
+  <ng-template let-product #item>
+    <p-card class="border border-surface rounded-border m-2 p-4">
+      <div class="mb-4">
+        <div class="relative mx-auto">
+          <img
+            src="https://primefaces.org/cdn/primeng/images/demo/product/{{ 'boom' }}"
+            [alt]="product.name"
+            class="w-full rounded-border"
+          />
+        </div>
+      </div>
+      <div class="mb-4 font-medium">{{ product.name }}</div>
+    </p-card>
+  </ng-template>
+</p-carousel>
