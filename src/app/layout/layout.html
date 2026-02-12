@@ -1,42 +1,49 @@
-<div id="app" class="row">
-    <div class="h-100 border col-1 "></div>
-    <div class="col-11 h-100">
-        <header class="bg-white row mb-3 p-3">
-            <div class="col-5">
-                <h5>Quick Read</h5>
-                <img src="" alt="" id="logo">
+<div id="app" class="row m-0">
+  <div class="col-12 h-100">
+    <header class="bg-white row mb-3 px-3 pt-4">
+      <div class="col-lg-3 col-md-5 gap-3 d-flex align-items-center">
+          <img height="50" src="assets/logo.png" alt="" id="logo" />
+        <h5>Quick Read</h5>
+      </div>
+      <div class="col-sm-5">
+        <p-inputgroup>
+          <p-inputgroup-addon>
+            <p-togglebutton class="p-0" [(ngModel)]="title" onLabel="" offLabel="" onIcon="pi pi-search" offIcon="pi pi-user" class="w-24" />
+          </p-inputgroup-addon>
+          <p-autoComplete
+            optionLabel="title"
+            (onSelect)="select($event)"
+            [suggestions]="suggestions"
+            placeholder="Rechercher un livre ou un auteur"
+            (completeMethod)="search($event)"
+            [showClear]="true"
+          ></p-autoComplete>
+          <!-- <input type="text" pInputText /> -->
+        </p-inputgroup>
+      </div>
+    </header>
+    <div class="main ps-3 py-1">
+      <div class="row">
+        <div class="col-md-8">
+          <div class="row my-3">
+            <h5>Top 10 des livres les plus populaires</h5>
+            <app-top-books></app-top-books>
+          </div>
+          <div class="row my-3 py-3">
+            <div class="col-md-6" id="vedette">
+              <h5 class="mb-4">À la une</h5>
+              <app-indexes></app-indexes>
             </div>
-            <div class="col-5">
-                <p-inputgroup>
-                    <p-inputgroup-addon>
-                    <i class="pi pi-search"></i>
-                </p-inputgroup-addon>
-                    <input placeholder="Rechercher un livre ou un auteur" type="text" pInputText>
-                </p-inputgroup>
-                
+            <div class="col-md-6">
+              <h5 class="mb-4">Les catégories les plus populaires</h5>
+              <app-categories></app-categories>
             </div>
-        </header>
-        <div class="main ps-3 py-1">
-            <div class="row">
-                <div class="col-8">
-                    <div class="row my-3">
-                <h5>Top 10 des livres les plus populaires</h5>
-                <app-top-books></app-top-books>
-            </div>
-            <div class="row my-3 py-3">
-                <div class="col-md-6">
-                    <h5 class="mb-4">À la une</h5>
-                    <app-indexes></app-indexes>
-                </div>
-                <div class="col-md-6">
-                    <h5 class="mb-4">Les catégories les plus populaires</h5>
-                    <app-categories></app-categories>
-                </div>
-            </div>
-                </div>
-                <div class="col-4 bg-light rounded-4"></div>
-            </div>
-            
+          </div>
         </div>
+        <div class="col-sm-4 bg-light rounded-4 py-3 d-flex">
+          <app-summary class="m-auto"></app-summary>
+        </div>
+      </div>
     </div>
+  </div>
 </div>

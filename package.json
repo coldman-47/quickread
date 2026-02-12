@@ -31,6 +31,7 @@
     "@angular/router": "^21.1.0",
     "@primeuix/themes": "^2.0.3",
     "bootstrap": "^5.3.8",
+    "fast-average-color": "^9.5.0",
     "ngx-extended-pdf-viewer": "^25.6.4",
     "primeflex": "^4.0.0",
     "primeicons": "^7.0.0",

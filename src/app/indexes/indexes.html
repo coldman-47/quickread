@@ -1,3 +1,16 @@
-<div class="row bg-light p-5 rounded-4">
-    <p>indexes works!</p>
+<div class="row bg-light p-2 rounded-4 ">
+    <div *ngIf="books.length">
+        <div *ngFor="let item of books">
+            <p-card (click)="select(item)" class="my-2">
+                <div class="row">
+                    <div class="col-4 d-flex justify-content-center align-items-center"><img height="75" class="rounded-3" src="{{item.cover_image}}" alt=""></div>
+                    <div class="col-8">
+                        <h6>{{item.title}}</h6>
+                        <p class="author">{{item.author }}</p>
+                    </div> 
+                </div>
+                
+            </p-card>
+        </div>
+    </div>
 </div>

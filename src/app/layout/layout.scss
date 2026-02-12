@@ -1,8 +1,21 @@
 #app{
     height: 100vh;
 }
-.p-inputgroupaddon, .p-inputtext{
-    border: none;
-    background-color: #eff0f4;
+:host ::ng-deep{
+   .p-inputgroupaddon, .p-inputtext, .p-autocomplete-input{
+    border: none !important;
+    background-color: #f6f6f6;
     font-size: 14px;
+    box-shadow: none;
+} 
+}
+
+#vedette{
+    max-height: 20em;
+    overflow-y: scroll;
+}
+
+:host ::ng-deep .p-togglebutton-content{
+    box-shadow: none !important;
+    background: #f6f6f6;
 }

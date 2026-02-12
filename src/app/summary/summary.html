@@ -1,0 +1,28 @@
+<div  class="px-3 pt-0" *ngIf="selected; else empty">
+  <p-card>
+    <ng-template #title>
+      <div class="d-flex align-items-center">
+        <p-avatar image="{{ selected.cover_image }}"></p-avatar>
+        &nbsp;&nbsp;&nbsp;{{ selected.title }}
+      </div>
+    </ng-template>
+    <ng-template #subtitle><i class="pi pi-user"></i> &nbsp;{{ selected.author }}</ng-template>
+    <div style="max-height: 55vh; text-overflow: ellipsis; overflow-y: scroll;">
+        {{ selected.summary }}
+    </div>
+    <ng-template #footer>
+      <div class="row my-3 p-3">
+        <button (click)="visible = !visible" pButton><i class="pi pi-book" pButtonLabel></i><span>Lire</span></button>
+      </div>
+    </ng-template>
+  </p-card>
+</div>
+<ng-template #empty>
+  <img class="empty" src="assets/image.png" alt="" />
+  <p class="text-secondary text-center">Selectionnez un livre pour en voir l'aperçu</p>
+</ng-template>
+
+<p-dialog  [header]="selected?.title" [style]="{ width: '50vw' }" [modal]="true" [style]="" [maximizable]="true" [(visible)]="visible">
+    <iframe *ngIf="selected" [src]="videoUrl" frameborder="0"></iframe>
+    <!-- <ngx-extended-pdf-viewer [src]="'../../assets/sample.pdf'"></ngx-extended-pdf-viewer> -->
+</p-dialog>

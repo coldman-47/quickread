@@ -1,26 +1,22 @@
 <p-carousel
   [showIndicators]="false"
-  [value]="[1, 2, 3, 4, 5, 6]"
+  [value]="books"
   [circular]="true"
   [numVisible]="4"
   [numScroll]="1"
   [circular]="false"
 >
-  <ng-template let-product let-rowIndex #item>
-    <div class="d-flex">
-        <h1>{{rowIndex}}</h1>
-        <p-card class="top-books border border-surface rounded-border me-2 my-2 p-4">
-          <div class="mb-4">
-            <div class="relative mx-auto">
-              <img
-                src="https://primefaces.org/cdn/primeng/images/demo/product/{{ 'boom' }}"
-                [alt]="product.name"
-                class="w-full rounded-border"
-              />
-            </div>
-          </div>
-          <div class="mb-4 font-medium">{{ product.name }}</div>
-        </p-card>
-    </div>
+  <ng-template let-book let-rowIndex pTemplate="item">
+    <div class="d-flex align-items-center">
+      <h1>{{ book.pos + 1 }}</h1>
+      <img 
+        (click)="select(book)"
+        (load)="getAverageColor($event)"
+        src="{{ book.cover_image }}"
+        [alt]="book.name"
+        class="w-full rounded-border rounded-5 me-3"
+        height="250"
+      />     
+    </div>   
   </ng-template>
 </p-carousel>

@@ -1,15 +1,3 @@
 <div class="d-flex flex-wrap gap-4">
-    <p-tag>Romance</p-tag>
-    <p-tag>Romance</p-tag>
-    <p-tag>Romance</p-tag>
-    <p-tag>Romance</p-tag>
-    <p-tag>Romance</p-tag><p-tag>Romance</p-tag>
-    <p-tag>Romance</p-tag>
-    <p-tag>Romance</p-tag>
-    <p-tag>Romance</p-tag>
-    <p-tag>Romance</p-tag><p-tag>Romance</p-tag>
-    <p-tag>Romance</p-tag>
-    <p-tag>Romance</p-tag>
-    <p-tag>Romance</p-tag>
-    <p-tag>Romance</p-tag>
+    <p-tag *ngFor="let cat of categories"><i class="pi pi-hashtag"></i>{{cat.category}}</p-tag>
 </div>
